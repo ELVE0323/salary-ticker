@@ -13,7 +13,7 @@
 
    ★ v21：CACHE 版本号随功能发布 +1（改功能不发版，手机会卡旧缓存）
    ========================================================== */
-const CACHE = 'salary-ticker-v40';
+const CACHE = 'salary-ticker-v45';
 const ASSETS = [
   './',
   './index.html',

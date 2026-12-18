@@ -3923,6 +3923,37 @@ html[data-fx="off"] .cs-sun,html[data-fx="off"] .rate::before,html[data-fx="off"
    颜色由 JS 写 --mood-color（--bad / --warn / --acc 三档），
    11 套皮肤自动适配；fx off / 减弱动效只留静态线与光点
    ============================================================ */
+/* ★ v54 折叠收纳：默认只露一行，点开才显示编辑与请假 */
+.opbox{margin:15px 0 2px;border:1px solid var(--stroke);border-radius:var(--radius,14px);
+  background:color-mix(in srgb,var(--surface2) 45%,transparent);overflow:hidden}
+.op-toggle{width:100%;display:flex;align-items:center;gap:8px;padding:9px 12px;border:0;
+  background:transparent;color:var(--txt2);cursor:pointer;font-family:var(--f-ui);font-size:11.5px;text-align:left;
+  transition:background .18s var(--ease)}
+.op-toggle:hover{background:var(--btn-h)}
+.op-tt{font-weight:700;letter-spacing:.6px;white-space:nowrap}
+.op-sum{font-size:10.5px;color:var(--txt3);letter-spacing:0;margin-left:auto;text-align:right;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
+.op-chev{flex:none;color:var(--txt3);font-size:11px;transition:transform .22s var(--ease)}
+.opbox.open .op-chev{transform:rotate(180deg)}
+.op-body{display:none;padding:0 12px 12px}
+.opbox.open .op-body{display:block}
+.edit-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:12px;
+  padding:12px 0 2px;border-top:1px dashed var(--stroke);margin-top:2px}
+/* ★ v53 一键请假：主界面直达，复用轮盘 override 语义 */
+.qlbox{margin:12px 0 2px;padding:10px 12px;border:1px solid var(--stroke);border-radius:var(--radius,14px);
+  background:color-mix(in srgb,var(--surface2) 55%,transparent)}
+.ql-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ql-title{font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--txt2)}
+.ql-note{font-size:10.5px;color:var(--txt3);line-height:1.4}
+.ql-row{display:flex;gap:7px;flex-wrap:wrap}
+.ql-btn{flex:1;min-width:70px;padding:7px 8px;border:1px solid var(--stroke);border-radius:999px;
+  background:var(--btn);color:var(--txt2);font-family:var(--f-ui);font-size:11.5px;
+  cursor:pointer;transition:.18s var(--ease);white-space:nowrap}
+.ql-btn:hover{background:var(--btn-h);color:var(--txt);transform:translateY(-1px)}
+.ql-btn.on{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);
+  border-color:color-mix(in srgb,var(--warn) 50%,transparent);font-weight:700}
+.ql-btn.restore{flex:0 0 auto;min-width:56px}
+.qlbox.rest .ql-btn:not(.restore){opacity:.42}
 .moodbox{--mood-color:var(--acc);margin:16px 0 4px;padding:11px 13px 10px;
   border:1px solid var(--stroke);border-radius:var(--radius,14px);
   background:color-mix(in srgb,var(--surface2) 70%,transparent)}
@@ -3953,6 +3984,96 @@ html[data-fx="off"] .cs-sun,html[data-fx="off"] .rate::before,html[data-fx="off"
   background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn);
   font-variant-numeric:tabular-nums;white-space:nowrap}
 .moodbox.fishing .mood-dot{stroke:var(--warn)}
+/* ★ v54 曲线互动：下班推演 + 小剧场 */
+.mood-chart{cursor:pointer}
+.mood-wi{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-dasharray:4 4;opacity:.85}
+.mood-wi-guide{stroke:var(--acc);stroke-width:1;stroke-dasharray:2 5;opacity:.55}
+.mood-wi-dot{fill:var(--surface);stroke:var(--acc);stroke-width:2.5}
+.mood-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px;padding-top:9px;border-top:1px dashed var(--stroke)}
+.mood-mini{border:1px solid var(--stroke);background:var(--btn);color:var(--txt2);border-radius:999px;
+  padding:5px 10px;font-size:10.5px;font-family:var(--f-ui);cursor:pointer;transition:.18s var(--ease);white-space:nowrap}
+.mood-mini:hover{background:var(--btn-h);color:var(--txt);transform:translateY(-1px)}
+.mood-mini.on{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.mood-hint{font-size:10px;color:var(--txt3);margin-left:auto}
+.mood-what{margin-top:9px;padding:9px 10px;border:1px solid var(--stroke);border-radius:10px;
+  background:color-mix(in srgb,var(--surface2) 55%,transparent)}
+.wi-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wi-label{font-size:10.5px;color:var(--txt3);white-space:nowrap}
+.wi-range{flex:1;min-width:120px;accent-color:var(--acc);height:16px;cursor:pointer}
+.wi-time{font-family:var(--f-num);font-size:14px;font-weight:700;color:var(--acc);min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.wi-reset{border:1px solid var(--stroke);background:transparent;color:var(--txt3);border-radius:8px;
+  width:26px;height:26px;cursor:pointer;font-size:12px;flex:none}
+.wi-reset:hover{color:var(--txt);background:var(--btn-h)}
+.wi-out{font-size:11px;color:var(--txt2);line-height:1.6;margin-top:7px;min-height:18px}
+.wi-out b{color:var(--acc)}
+.wi-out .warn{color:var(--warn)}
+.wi-tip{font-size:9.5px;color:var(--txt3);margin-top:5px;opacity:.8}
+.skit-panel{max-width:520px}
+.skit-role{display:inline-block;font-size:10px;color:var(--warn);border:1px solid var(--warn);border-radius:999px;
+  padding:3px 10px;margin-bottom:10px}
+.skit-title{font-size:16px;font-weight:700;color:var(--txt);margin-bottom:14px;line-height:1.5}
+.skit-lines{background:color-mix(in srgb,var(--surface2) 70%,transparent);border:1px solid var(--stroke);
+  border-radius:14px;padding:8px 4px}
+.skit-line{padding:11px 14px;font-size:13px;line-height:1.75;color:var(--txt2)}
+.skit-line+.skit-line{border-top:1px dashed var(--stroke)}
+.skit-line::before{content:'“';color:var(--acc);font-size:15px;margin-right:2px}
+.skit-line::after{content:'”';color:var(--acc);font-size:15px;margin-left:2px}
+.skit-foot{font-size:10px;color:var(--txt3);text-align:center;margin-top:12px;line-height:1.5}
+/* ★ v55 曲线升级：渐变面积 + 每日性格 + 7 日趋势 */
+.mood-area{fill:url(#moodFill);stroke:none;pointer-events:none}
+.mf-a{stop-color:var(--mood-color);stop-opacity:.26}
+.mf-b{stop-color:var(--mood-color);stop-opacity:0}
+.mood-persona{font-size:10px;color:var(--txt3);border:1px solid var(--stroke);border-radius:999px;
+  padding:2px 8px;white-space:nowrap;line-height:1.5}
+.mood-trend{margin-top:9px;padding-top:9px;border-top:1px dashed var(--stroke)}
+.mt-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.mt-title{font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--txt2)}
+.mt-avg{font-size:10px;color:var(--txt3);font-variant-numeric:tabular-nums}
+.mt-bars{display:flex;align-items:flex-end;gap:5px;height:42px}
+.mt-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:0}
+.mt-bar{display:block;width:100%;max-width:26px;border-radius:4px 4px 2px 2px;
+  background:color-mix(in srgb,var(--txt3) 45%,transparent);transition:height .25s var(--ease)}
+.mt-col.on .mt-bar{background:color-mix(in srgb,var(--acc) 55%,transparent)}
+.mt-col.today .mt-bar{background:var(--acc);box-shadow:0 0 10px -2px var(--acc)}
+.mt-day{font-size:9px;color:var(--txt3);line-height:1}
+.mt-col.today .mt-day{color:var(--acc);font-weight:700}
+.mt-note{font-size:9.5px;color:var(--txt3);margin-top:7px;line-height:1.5}
+/* ★ v57 曲线趣味互动：木鱼 / 回放 / 老板巡逻 / 便签 */
+.mood-knock-ripple{fill:none;stroke:var(--mood-color);stroke-width:2;opacity:0;pointer-events:none}
+.mood-knock-ripple.go{animation:knockR .55s ease-out forwards}
+@keyframes knockR{0%{r:4;opacity:.95}100%{r:24;opacity:0}}
+.mood-dot-hit{fill:transparent;stroke:none;pointer-events:all;cursor:pointer}
+.mood-scrub{stroke:var(--acc);stroke-width:1.2;stroke-dasharray:3 3;opacity:.85;pointer-events:none}
+.mood-scrub-dot{fill:var(--acc);stroke:var(--surface);stroke-width:2;pointer-events:none}
+.mood-fish-dot{fill:var(--ok);stroke:var(--surface);stroke-width:2;pointer-events:none}
+.mood-float{position:absolute;pointer-events:none;z-index:6;font-size:12px;font-weight:700;color:var(--acc);
+  text-shadow:0 2px 8px rgba(0,0,0,.5);white-space:nowrap;opacity:0;transform:translate(-50%,-100%)}
+.mood-float.go{animation:knockFloat .9s ease-out forwards}
+@keyframes knockFloat{0%{opacity:0;transform:translate(-50%,-60%) scale(.8)}20%{opacity:1;transform:translate(-50%,-120%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
+.mood-scrub-tip{position:absolute;pointer-events:none;z-index:5;display:none;max-width:240px;padding:6px 9px;font-size:11px;line-height:1.5;
+  color:var(--txt);background:var(--surface2);border:1px solid var(--stroke);border-radius:8px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6);transform:translate(-50%,-100%)}
+.mood-scrub-tip b{color:var(--acc)}
+.mood-pins{position:absolute;inset:0;pointer-events:none;z-index:4}
+.mood-pin{position:absolute;top:-2px;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;
+  border:1px solid var(--stroke);background:var(--surface2);color:var(--txt);border-radius:999px;
+  padding:1px 7px;font-size:12px;line-height:1.6;box-shadow:0 4px 10px -6px rgba(0,0,0,.6)}
+.mood-pin:hover{border-color:var(--acc)}
+.mood-pin span{font-size:11px;color:var(--txt2);margin-left:3px}
+.boss-emoji{position:absolute;top:0;left:0;font-size:16px;line-height:1;pointer-events:none;z-index:5;transition:left .08s linear}
+.boss-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:7px 10px;
+  border:1px dashed var(--warn);border-radius:10px;background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.boss-tip{font-size:11px;color:var(--warn);font-weight:700}
+.mood-mini.busy{border-color:var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.wi-sep{height:1px;margin:8px 0;background:var(--stroke);opacity:.6}
+.pin-time{font-size:12px;color:var(--txt2);margin-bottom:12px;font-variant-numeric:tabular-nums}
+.pin-emojis{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.pin-emoji{border:1px solid var(--stroke);background:var(--btn);border-radius:10px;width:38px;height:38px;
+  font-size:19px;cursor:pointer;transition:.15s var(--ease)}
+.pin-emoji:hover{background:var(--btn-h);transform:translateY(-1px)}
+.pin-emoji.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 22%,transparent)}
+html[data-fx="off"] .mood-float.go,
+html[data-fx="off"] .mood-knock-ripple.go{animation:none;opacity:0}
 html[data-fx="off"] .mood-past,
 html[data-fx="off"] .mood-dot{filter:none}
 html[data-fx="off"] .mood-dot{animation:none !important}
@@ -4071,19 +4192,43 @@ html[data-fx="off"] .mood-dot{animation:none !important}
       <div class="rate"><div class="k">时薪</div><div class="v" id="rHour">¥0.00</div></div>
     </div>
 
-    <!-- 可直接点击修改：月薪 / 上班 / 下班 / 午休 -->
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:12px">
-      <span style="color:var(--txt3)">月薪</span>
-      <span class="inline-edit" id="eSalary" title="点击修改月薪">¥7000</span>
-      <span style="opacity:.4">·</span>
-      <span class="inline-edit" id="eStart" title="点击修改上班时间">09:30</span>
-      <span style="color:var(--txt3)">→</span>
-      <span class="inline-edit" id="eEnd" title="点击修改下班时间">18:30</span>
-      <span style="opacity:.4">·</span>
-      <span style="color:var(--txt3)">午休</span>
-      <span class="inline-edit" id="eLunch" title="点击修改午休时段">12:00-13:00</span>
-      <span style="opacity:.4">·</span>
-      <span class="inline-edit" id="eHours" title="点击修改每日计薪工时">8h</span>
+    <!-- ★ v54 折叠收纳：把编辑行 + 一键请假收进「今日操作」，默认收起，主卡只留数字/状态/曲线/进度 -->
+    <div class="opbox" id="opBox">
+      <button class="op-toggle" id="btnOpToggle" aria-expanded="false" aria-controls="opBody">
+        <span class="op-tt">⚙ 今日操作</span>
+        <span class="op-sum" id="opSum">改时间 / 请假 · 点开</span>
+        <span class="op-chev">▾</span>
+      </button>
+      <div class="op-body" id="opBody">
+        <!-- 可直接点击修改：月薪 / 上班 / 下班 / 午休 -->
+        <div class="edit-row">
+          <span style="color:var(--txt3)">月薪</span>
+          <span class="inline-edit" id="eSalary" title="点击修改月薪">¥7000</span>
+          <span style="opacity:.4">·</span>
+          <span class="inline-edit" id="eStart" title="点击修改上班时间">09:30</span>
+          <span style="color:var(--txt3)">→</span>
+          <span class="inline-edit" id="eEnd" title="点击修改下班时间">18:30</span>
+          <span style="opacity:.4">·</span>
+          <span style="color:var(--txt3)">午休</span>
+          <span class="inline-edit" id="eLunch" title="点击修改午休时段">12:00-13:00</span>
+          <span style="opacity:.4">·</span>
+          <span class="inline-edit" id="eHours" title="点击修改每日计薪工时">8h</span>
+        </div>
+
+        <!-- ★ v53 一键请假：直接改今天的状态，不用再翻日历转盘 -->
+        <div class="qlbox" id="qlBox">
+          <div class="ql-head">
+            <span class="ql-title">一 键 请 假</span>
+            <span class="ql-note" id="qlNote">改今天的状态 · 再点一次销假</span>
+          </div>
+          <div class="ql-row">
+            <button class="ql-btn" data-leave="lv"     title="今天全天请假，扣 1 天日薪">🌴 全天假</button>
+            <button class="ql-btn" data-leave="lv1"    title="今天上午请假，扣半天日薪">🌤️ 上午半天</button>
+            <button class="ql-btn" data-leave="lv2"    title="今天下午请假，扣半天日薪">🌆 下午半天</button>
+            <button class="ql-btn restore" data-leave="restore" title="撤销今天的请假，恢复按制度自动">↺ 销假</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ★ v45 今日班味曲线：同一份进度的情绪投影（只读，不写回 CFG） -->
@@ -4091,23 +4236,83 @@ html[data-fx="off"] .mood-dot{animation:none !important}
       <div class="mood-head">
         <span class="mood-title">今 日 班 味 曲 线</span>
         <span class="mood-phase" id="moodPhase">—</span>
+        <span class="mood-persona" id="moodPersona" title="每日曲线性格（按日期固定）">—</span>
         <span class="mood-score" id="moodScore" title="当日纯展示，不入库、不影响工资">牛马值 0</span>
       </div>
       <div class="mood-chart" id="moodChart">
         <svg id="moodSvg" viewBox="0 0 600 96" preserveAspectRatio="none" role="img" aria-label="今日情绪曲线">
+          <defs>
+            <linearGradient id="moodFill" x1="0" y1="0" x2="0" y2="1">
+              <stop class="mf-a" offset="0%"></stop>
+              <stop class="mf-b" offset="100%"></stop>
+            </linearGradient>
+          </defs>
           <line class="mood-mid" x1="0" y1="48" x2="600" y2="48"></line>
           <rect class="mood-lunch" id="moodLunch" x="0" y="0" width="0" height="96"></rect>
+          <path class="mood-area" id="moodArea" d=""></path>
           <path class="mood-future" id="moodFuture" d=""></path>
           <path class="mood-past" id="moodPast" d=""></path>
           <path class="mood-ot" id="moodOT" d=""></path>
+          <path class="mood-wi" id="moodWI" d=""></path>
+          <line class="mood-wi-guide" id="moodWIGuide" x1="0" y1="0" x2="0" y2="96"></line>
+          <circle class="mood-wi-dot" id="moodWIDot" cx="0" cy="0" r="3" style="display:none"></circle>
           <line class="mood-now" id="moodNow" x1="0" y1="0" x2="0" y2="96"></line>
+          <circle class="mood-knock-ripple" id="moodKnockRipple" cx="0" cy="0" r="4"></circle>
+          <line class="mood-scrub" id="moodScrubLine" x1="0" y1="0" x2="0" y2="96" style="display:none"></line>
+          <circle class="mood-scrub-dot" id="moodScrubDot" cx="0" cy="0" r="4" style="display:none"></circle>
+          <circle class="mood-fish-dot" id="moodFishDot" cx="0" cy="0" r="3.5" style="display:none"></circle>
           <circle class="mood-dot" id="moodDot" cx="0" cy="48" r="4.5"></circle>
+          <circle class="mood-dot-hit" id="moodDotHit" cx="0" cy="48" r="16"></circle>
         </svg>
         <div class="mood-tip" id="moodTip"></div>
+        <div class="mood-float" id="moodFloat"></div>
+        <div class="mood-scrub-tip" id="moodScrubTip"></div>
+        <div class="mood-pins" id="moodPins"></div>
+        <div class="boss-emoji" id="bossEmoji" style="display:none" title="老板巡逻中">👀</div>
+      </div>
+      <div class="boss-bar" id="bossBar" style="display:none">
+        <span class="boss-tip" id="bossTip">老板来了！快装忙</span>
+        <button class="mood-mini busy" id="btnBusy">⌨️ 装忙</button>
       </div>
       <div class="mood-foot">
         <span class="mood-note" id="moodNote">—</span>
         <span class="mood-fish on" id="btnFish" title="打开软件就开始摸鱼，不用按">摸 鱼 中 · 开 机 即 摸</span>
+      </div>
+      <!-- ★ v54 曲线互动：入口默认收成一行，推演面板按需展开；★ v57 加木鱼 / 巡逻 / 便签 -->
+      <div class="mood-acts">
+        <button class="mood-mini" id="btnWhatIf" aria-expanded="false" aria-controls="moodWhat" title="拖一拖，看早退 / 加班对钱包和情绪的影响">⚡ 下班推演</button>
+        <button class="mood-mini" id="btnSkit" title="看当前时段的班味小剧场；也可以直接点曲线任意位置">🎭 班味小剧场</button>
+        <button class="mood-mini" id="btnKnock" title="敲一下牛马木鱼，攒点功德（纯娱乐）">🪵 木鱼</button>
+        <button class="mood-mini" id="btnBoss" aria-pressed="false" title="让老板在曲线上巡逻：老板靠近时点「装忙」躲过去">👀 巡逻</button>
+        <button class="mood-mini" id="btnPin" aria-pressed="false" title="点曲线任意位置钉一张便签">📌 便签</button>
+        <span class="mood-hint">点曲线任意位置看小剧场 · 按住拖动回放</span>
+      </div>
+      <!-- ★ v55 近 7 天牛马值迷你柱（历史对照，不占主卡额外操作） -->
+      <div class="mood-trend" id="moodTrend">
+        <div class="mt-head">
+          <span class="mt-title">近 7 日 牛 马 值</span>
+          <span class="mt-avg" id="mtAvg">—</span>
+        </div>
+        <div class="mt-bars" id="mtBars"></div>
+        <div class="mt-note" id="mtNote">今天开始攒，明天就有对比了</div>
+      </div>
+      <div class="mood-what" id="moodWhat" style="display:none">
+        <div class="wi-row">
+          <span class="wi-label">假如今天</span>
+          <input type="range" class="wi-range" id="wiRange" min="480" max="1320" step="5" value="1110" aria-label="推演下班时间">
+          <span class="wi-time" id="wiTime">18:30</span>
+          <button class="wi-reset" id="wiReset" title="回到真实下班时间">↺</button>
+        </div>
+        <div class="wi-out" id="wiOut">拖一拖，看看早退或加班，钱包和灵魂各亏多少</div>
+        <div class="wi-sep"></div>
+        <div class="wi-row">
+          <span class="wi-label">假如再摸</span>
+          <input type="range" class="wi-range" id="wiFish" min="0" max="120" step="5" value="0" aria-label="假如再摸鱼分钟数">
+          <span class="wi-time" id="wiFishVal">0 分</span>
+          <button class="wi-reset" id="wiFishReset" title="清零摸鱼推演">↺</button>
+        </div>
+        <div class="wi-out" id="wiFishOut">拖一拖，看看再摸一会儿能白拿多少</div>
+        <div class="wi-tip">纯娱乐推演 · 不改真实工资 · 不写入任何记录</div>
       </div>
     </div>
 
@@ -4660,6 +4865,32 @@ html[data-fx="off"] .mood-dot{animation:none !important}
     <div style="display:flex;gap:8px;margin-top:14px">
       <button class="save" style="flex:2;margin:0" id="btnSaveReport">保存日报图片</button>
       <button class="ghost" style="flex:1;margin:0" data-close>收下</button>
+    </div>
+  </div>
+</div>
+
+<!-- ★ v54 班味小剧场弹层 -->
+<div class="sheet" id="skitSheet">
+  <div class="panel skit-panel">
+    <div class="ph"><h3>🎭 班 味 小 剧 场</h3><button class="x" data-close>✕</button></div>
+    <div class="skit-role" id="skitRole">—</div>
+    <div class="skit-title" id="skitTitle">—</div>
+    <div class="skit-lines" id="skitLines"></div>
+    <div class="skit-foot">点曲线别的位置，能看别的片段 · 纯属虚构，如有雷同说明你也在上班</div>
+    <button class="save" style="margin-top:14px" data-close>收下这口气</button>
+  </div>
+</div>
+
+<!-- ★ v57 曲线便签编辑弹层 -->
+<div class="sheet" id="pinSheet">
+  <div class="panel pin-panel">
+    <div class="ph"><h3>📌 曲 线 便 签</h3><button class="x" data-close>✕</button></div>
+    <div class="pin-time" id="pinTime">—</div>
+    <div class="pin-emojis" id="pinEmojis"></div>
+    <div class="field"><label>想吐槽什么？（可留空）</label><input type="text" id="pinText" maxlength="30" placeholder="例：这一刻想辞职"></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="save" style="flex:2;margin:0" id="btnPinSave">钉上去</button>
+      <button class="ghost" style="flex:1;margin:0" id="btnPinDel">删除</button>
     </div>
   </div>
 </div>
@@ -5617,6 +5848,14 @@ const DEF={
   celebrateUntil:0,        // 全天喜庆到期时间戳（触发后 24 小时）
   celebrateTotal:0,        // 当前这轮喜庆累计奖励金额
   celebratedBonusIds:[],   // 本轮已经庆祝过的奖励 id
+  // ★ v55 每日牛马值快照（只增不迁移）：{'YYYY-MM-DD':{mule,ot,fish}}
+  //   mule 取当日峰值，ot/fish 取当日最大值；最多保留最近 60 天，不进工资计算
+  moodLog:{},
+  // ★ v57 趣味互动数据（只增不迁移，纯展示不进工资计算）
+  //   knockLog: {'YYYY-MM-DD': n}           牛马木鱼功德数
+  //   moodPins: {'YYYY-MM-DD': [{id,ratio,emoji,text}]}  曲线便签（ratio 为 0..1）
+  knockLog:{},
+  moodPins:{},
   rankDim:'today',     // ★ v24 评级维度：today | month | pay | goal
   // ★ v24 今日宜屯粮：用户可编辑的小目标（原来写死的购物力清单）
   shopItems:[
@@ -7872,7 +8111,7 @@ function firstRunHint(){
 
 /* ==========================================================
    PWA 更新逻辑 ===== */
-var APP_VER='52';                         // ★每次改动功能就 +1（用 var 避免 TDZ 报错）
+var APP_VER='57';                         // ★每次改动功能就 +1（用 var 避免 TDZ 报错）
 function showVer(){
   const b=$('btnVer');
   if(b) b.textContent='v'+APP_VER;
@@ -7982,6 +8221,8 @@ function render(ts){
   renderMood(now, today, sty, ts);   // ★ v47 传 ts 给曲线做 1Hz 节流（屏闪修复）
   maybeShowReport(now,today);        // ★ v47 下班后自动弹牛马日报（每日一次）
   if(typeof syncOtUI==='function') syncOtUI();  // ★ v49 加班计时/余额
+  if(typeof syncMoodTrend==='function') syncMoodTrend(now); // ★ v55 每日快照 + 7 日趋势
+  if(typeof renderQuickLeave==='function') renderQuickLeave(now); // ★ v53 一键请假 active 同步（值不变不写 DOM）
   if(typeof checkGoalAchievements==='function' && sty) checkGoalAchievements(now,today); // ★ v50 目标达成检测
 
   const mPct=d.finalPay>0?Math.min(1,d.earned/d.finalPay):0;
@@ -8372,6 +8613,89 @@ $('wheel').addEventListener('click',e=>{ if(e.target===$('wheel')) closeWheel();
 $('cState').addEventListener('click',()=>openWheel(ymd(new Date())));
 $('cState').style.cursor='pointer';
 $('cState').title='点击修改今天的状态';
+
+/* ==========================================================
+   ★ v53 一键请假：主界面直达，只改今天的 override
+   - 复用轮盘的 lv / lv1 / lv2 语义，不碰工资计算冻结区
+   - 再点一次同款按钮 = 销假；休息日不给请假（和轮盘规则一致）
+   ========================================================== */
+function setTodayLeave(v){
+  const k=ymd(new Date());
+  if(v!=='restore' && baseStatus(k)===0){
+    toast('今天本来就是<b>休息日</b>，不用请假～ 想算加班费用下面的「开始加班」');
+    return;
+  }
+  const cur=CFG.override[k];
+  if(v==='restore' || cur===v){
+    if(cur===undefined){ toast('今天没有请假，无需销假'); return; }
+    delete CFG.override[k];
+    save(); buildCal(); render();
+    toast(`${k.slice(5)} 已<b>销假</b> · 恢复按制度（${baseLabelOf(k)}）`);
+    return;
+  }
+  CFG.override[k]=v;
+  save(); buildCal(); render();
+  toast(`${k.slice(5)} → <b>${WHEEL_LABEL[v]}</b>`);
+}
+function renderQuickLeave(now){
+  const box=$('qlBox'); if(!box) return;
+  const k=ymd(now||new Date());
+  const cur=CFG.override[k];
+  const rest=baseStatus(k)===0;
+  if(box._qlRest!==rest){ box._qlRest=rest; box.classList.toggle('rest',rest); }
+  box.querySelectorAll('.ql-btn').forEach(b=>{
+    const v=b.dataset.leave;
+    const on=(v==='restore') ? (cur!==undefined) : (cur===v);
+    if(b._qlOn!==on){ b._qlOn=on; b.classList.toggle('on',on); }
+  });
+  const note=rest
+    ? (cur==='work' ? '今天休息日加班中 · 请假按钮已置灰' : '今天本来休息 · 请假按钮已置灰')
+    : (cur ? `当前：${WHEEL_LABEL[cur]||''} · 再点一次可销假` : '改今天的状态 · 再点一次销假');
+  setText('qlNote',note);
+  /* ★ v54 收起态摘要：让主卡不展开也能看到今天改过什么 */
+  const opBox=$('opBox');
+  const isOpen=!!(opBox && opBox.classList.contains('open'));
+  const state = cur ? (WHEEL_LABEL[cur]||'')
+    : (rest ? (CFG.override[k]==='work' ? '加班日' : '今天休息') : `${CFG.start}-${CFG.end}`);
+  setText('opSum', isOpen ? '点上面收起' : `${state} · 点开改时间/请假`);
+}
+$('qlBox').addEventListener('click',e=>{
+  const b=e.target.closest('.ql-btn'); if(!b) return;
+  setTodayLeave(b.dataset.leave);
+});
+/* ★ v54 折叠开关：默认收起，展开态只在本次会话记住（刷新回到收起，主卡保持干净） */
+$('btnOpToggle').addEventListener('click',()=>{
+  const box=$('opBox'), open=!box.classList.contains('open');
+  box.classList.toggle('open',open);
+  $('btnOpToggle').setAttribute('aria-expanded',String(open));
+  if(typeof renderQuickLeave==='function') renderQuickLeave(new Date());
+});
+
+/* ★ v54 曲线互动事件 */
+$('btnWhatIf').addEventListener('click',()=>{
+  const wrap=$('moodWhat'), open=wrap.style.display==='none';
+  wrap.style.display=open?'block':'none';
+  $('btnWhatIf').classList.toggle('on',open);
+  $('btnWhatIf').setAttribute('aria-expanded',String(open));
+  if(open){
+    if(!_wiTouched) resetWhatIf(); else renderWhatIf();
+  }else{
+    // 收起时清掉幽灵投影，曲线回到真实状态
+    setAttr($('moodWI'),'d','');
+    setAttr($('moodWIGuide'),'x1','0');
+    setAttr($('moodWIGuide'),'x2','0');
+    $('moodWIDot').style.display='none';
+    if($('moodFishDot')) $('moodFishDot').style.display='none';
+  }
+});
+$('btnSkit').addEventListener('click',()=>{
+  openSkit(emotionPhase(new Date()).key);
+});
+$('wiRange').addEventListener('input',()=>{
+  _wiTouched=true;
+  renderWhatIf();
+});
+$('wiReset').addEventListener('click',resetWhatIf);
 
 /* ==========================================================
    八、内联编辑（月薪 / 上下班 / 午休 / 工时）
@@ -9037,11 +9361,80 @@ const DAILY_QUOTES=[
   ['今天的我，比昨天更懂得如何在开会时看起来在认真听讲。','匿名打工人（已读不回）'],
   ['老板说要把公司当家，我说了不好意思我家里不加班。','网友（已被HR约谈）'],
   ['工资到账的那一刻，我原谅了整个世界；花完的那一刻，世界又陌生了。','打工人备忘录'],
+  /* ★ v56 扩充名言池：39 → 100 条，配合整池轮转减少重复 */
+  ['早起的鸟儿有虫吃，早起的打工人有早会。','达尔文（他没起这么早）'],
+  ['我唯一知道的，就是我一无所知——尤其是这个需求要做什么。','苏格拉底（需求评审后）'],
+  ['给我一个支点，我能撬动整个工位——但我不撬，我要下班。','阿基米德（杠杆留给别人）'],
+  ['生存还是毁灭，这是个问题；加班还是不加，这不是问题。','莎士比亚（老板已决定）'],
+  ['沉默啊沉默，不在沉默中爆发，就在沉默中打卡。','鲁迅（打卡机旁）'],
+  ['读书破万卷，下笔如有神；开会破万句，干活如有鬼。','杜甫（会议室常客）'],
+  ['海内存知己，天涯若比邻——只要别在下班后找我。','王勃（下班勿扰）'],
+  ['采菊东篱下，悠然见南山；打开工作群，悠然全没了。','陶渊明（已读不回）'],
+  ['世界上本没有加班，摸鱼的人多了，也便有了班。','鲁迅（摸鱼版）'],
+  ['一个人走得更快，一群人走得更远——因为要先开会决定往哪走。','非洲谚语（开会版）'],
+  ['成功是百分之一的灵感加百分之九十九的汗水，剩下的是PPT。','爱迪生（周报改过）'],
+  ['知识就是力量，但工资不是。','培根（他很困惑）'],
+  ['北冥有鱼，其名为鲲；公司有鱼，其名为我。','庄子（逍遥摸鱼游）'],
+  ['先天下之忧而忧，后天下之乐而乐——打工人只有前一句。','范仲淹（工位常驻）'],
+  ['路漫漫其修远兮，吾将上下而打卡。','屈原（打卡机前）'],
+  ['山重水复疑无路，柳暗花明还有会。','陆游（会议又来了）'],
+  ['此时无声胜有声，此时无薪胜有薪——并没有。','白居易（财务部旁）'],
+  ['绳锯木断，水滴石穿，只要坚持摸鱼，终会被发现。','古谚（HR批注）'],
+  ['不要为打翻的牛奶哭泣，但要为错过的打卡哭泣。','西方谚语（打卡版）'],
+  ['时间是金钱，所以我上班的时间就是公司的金钱。','富兰克林（账算得清）'],
+  ['人生的价值不在于时间的长短，而在于加班的长短——不对。','塞涅卡（他早退了）'],
+  ['没有比脚更长的路，没有比周一更长的会。','汪国真（又改）'],
+  ['黑夜给了我黑色的眼睛，我却用它寻找下班的路。','顾城（迷路了）'],
+  ['面朝大海，春暖花开；面朝电脑，春暖花开不了。','海子（想去海边）'],
+  ['你站在桥上看风景，看风景的人在楼上看你——老板在楼上看你摸鱼。','卞之琳（HR版）'],
+  ['轻轻的我走了，正如我轻轻的来；我挥一挥衣袖，只带走工资条。','徐志摩（离职版）'],
+  ['希望是本无所谓有，无所谓无的；但工资是有的。','鲁迅（终于说了句实话）'],
+  ['不在其位，不谋其政；在其位，只能加班。','孔子（周游列国版）'],
+  ['学而时习之，不亦说乎；班而时加，不亦哭乎。','孔子（没说过）'],
+  ['三人行，必有我师焉——其中两个在开会，一个在摸鱼。','孔子（同事版）'],
+  ['吾日三省吾身：午饭吃什么？晚饭吃什么？明天还上班吗？','曾子（打工人版）'],
+  ['天将降大任于斯人也，必先苦其心志，劳其筋骨，然后给个KPI。','孟子（老板引用的）'],
+  ['生于忧患，死于周一。','孟子（周一版）'],
+  ['鱼，我所欲也；下班，亦我所欲也；二者不可得兼，老板让我选加班。','孟子（很无奈）'],
+  ['锲而舍之，朽木不折；锲而不舍，铁杵磨成针——但别磨太久，要加班费。','荀子（劝学又劝退）'],
+  ['业精于勤，荒于嬉；行成于思，毁于开不完的会。','韩愈（会议室里写的）'],
+  ['世有伯乐，然后有千里马；世有加班，然后有牛马。','韩愈（马说打工人版）'],
+  ['山不在高，有仙则名；工位不在大，有排插则灵。','刘禹锡（陋室铭工位版）'],
+  ['飞流直下三千尺，疑是加班到明天。','李白（他看见了）'],
+  ['举头望明月，低头回消息。','李白（下班后）'],
+  ['桃花潭水深千尺，不及老板画饼情。','李白（又来了）'],
+  ['两个黄鹂鸣翠柳，一行代码上青天——bug也跟着上去了。','杜甫（绝句版）'],
+  ['无边落木萧萧下，不尽需求滚滚来。','杜甫（改需求版）'],
+  ['国破山河在，城春草木深；班在工位上，工位草木深。','杜甫（很应景）'],
+  ['商女不知亡国恨，隔江犹唱后庭花；打工人不知周几，隔天犹问今天周几。','杜牧（记不清了）'],
+  ['停车坐爱枫林晚，霜叶红于二月花——而我在加班。','杜牧（路过而已）'],
+  ['明月几时有，把酒问青天，不知天上宫阙，今夕是何年——反正还没下班。','苏轼（加班版）'],
+  ['竹外桃花三两枝，春江水暖鸭先知；公司空调谁先知？离得最近的那个。','苏轼（体感版）'],
+  ['十年生死两茫茫，不思量，自难忘；十年打工两茫茫，不加班，被遗忘。','苏轼（打工十年）'],
+  ['醉翁之意不在酒，在乎山水之间也；打工人之意不在班，在乎下班之间也。','欧阳修（醉翁亭版）'],
+  ['众里寻他千百度，蓦然回首，那人却在，灯火阑珊处加班。','辛弃疾（灯火版）'],
+  ['了却君王天下事，赢得生前身后名——我要的是下班。','辛弃疾（不想当英雄）'],
+  ['生当作人杰，死亦为鬼雄；上班当牛马，下班做回人。','李清照（就这点要求）'],
+  ['寻寻觅觅，冷冷清清，凄凄惨惨戚戚；开开回回，改改删删，刚刚又改回去了。','李清照（需求版）'],
+  ['昨夜雨疏风骤，浓睡不消残酒；今朝闹钟一响，浓睡不消困意。','李清照（起床困难）'],
+  ['问渠那得清如许？为有源头活水来——我的活水是咖啡。','朱熹（咖啡版）'],
+  ['纸上得来终觉浅，绝知此事要躬行——但我只想在纸上看看。','陆游（又是他）'],
+  ['山外青山楼外楼，加班到几点才能休？','林升（题临安邸版）'],
+  ['暖风熏得游人醉，直把工位当床头。','林升（午休版）'],
+  ['我劝天公重抖擞，不拘一格降下班。','龚自珍（己亥杂诗版）'],
+  ['落红不是无情物，化作加班更护花。','龚自珍（又是他）'],
 ];
+/* ★ v56 整池轮转：按「天序号 × 与池长互质的步长」取模
+   - 同一天永远同一句；相邻两天必不同
+   - 100 条池子 → 100 天走完全部，期间不重复（旧哈希首重复仅 17 天） */
 function dailyQuoteIndex(key){
-  let h=5381;
-  for(let i=0;i<key.length;i++) h=((h<<5)+h+key.charCodeAt(i))|0;
-  return Math.abs(h)%DAILY_QUOTES.length;
+  const p=String(key||'').split('-');
+  const t=Math.floor(Date.UTC(Number(p[0])||1970,(Number(p[1])||1)-1,Number(p[2])||1)/86400000);
+  const n=DAILY_QUOTES.length;
+  let step=37%n||1;
+  const gcd=(a,b)=>{ while(b){ const r=a%b; a=b; b=r; } return a; };
+  while(gcd(step,n)!==1) step++;
+  return ((t*step)%n+n)%n;
 }
 function dailyQuote(now){
   const key=ymd(now||new Date());
@@ -9133,8 +9526,82 @@ function splitMoodPath(pts,xNow){
   }
   return {past,future};
 }
+/* ★ v55 平滑曲线：Catmull-Rom → 三次贝塞尔（线性折线 → 顺滑曲线） */
 function moodPathD(pts,Y){
-  return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+  if(!pts||!pts.length) return '';
+  const P=pts.map(p=>[p[0],Y(p[1])]);
+  if(P.length===1) return 'M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);
+  const cl=v=>Math.max(0,Math.min(96,v));
+  let d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);
+  for(let i=0;i<P.length-1;i++){
+    const p0=P[i-1]||P[i], p1=P[i], p2=P[i+1], p3=P[i+2]||p2;
+    const c1x=p1[0]+(p2[0]-p0[0])/6, c1y=cl(p1[1]+(p2[1]-p0[1])/6);
+    const c2x=p2[0]-(p3[0]-p1[0])/6, c2y=cl(p2[1]-(p3[1]-p1[1])/6);
+    d+=' C'+c1x.toFixed(1)+' '+c1y.toFixed(1)+' '+c2x.toFixed(1)+' '+c2y.toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+  }
+  return d;
+}
+/* ★ v55 曲线下渐变面积（只填已走过的那段） */
+function moodAreaD(pts,Y){
+  if(!pts||pts.length<2) return '';
+  const x0=pts[0][0].toFixed(1), x1=pts[pts.length-1][0].toFixed(1);
+  return moodPathD(pts,Y)+' L'+x1+' 96 L'+x0+' 96 Z';
+}
+
+/* ============================================================
+   ★ v55 曲线升级：每日性格 + 行为驱动形变
+   - 每日性格：按日期哈希固定，周一深崩 / 周五回血
+   - 行为形变：休息/请假平线，半天假只留上班半段，加班尾巴按真实分钟
+   ========================================================== */
+const MOOD_PERSONAS={
+  steady:  {n:'平稳摆烂日', v:[-80,-62,-52,12,68,38,-86,-64,26,92]},
+  coaster: {n:'过山车日',   v:[-96,-40,-68,34,96,62,-100,-96,56,100]},
+  slowrise:{n:'低开高走日', v:[-100,-86,-74,-8,60,34,-58,-24,52,100]},
+  crash:   {n:'午后大崩盘', v:[-90,-64,-52,22,88,46,-100,-98,-80,88]}
+};
+function moodPersonaFor(day){
+  const keys=['steady','coaster','slowrise','crash'];
+  const s=String(day||'');
+  let h=5381;
+  for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0;
+  let dow=3;
+  try{ dow=new Date(s+'T00:00:00').getDay(); }catch(e){}
+  let k;
+  if(dow===1) k='crash';          // 周一：默认深崩
+  else if(dow===5) k='slowrise';  // 周五：默认回血
+  else k=keys[Math.abs(h)%keys.length];
+  return {k,name:MOOD_PERSONAS[k].n,v:MOOD_PERSONAS[k].v};
+}
+/* 行为驱动：返回当天真实形状（不改 g.pts，纯派生） */
+function moodShapePoints(ph){
+  const g=ph.g, X=g.X, ws=g.ws, we=g.we, ls=g.ls, le=g.le, span=g.span;
+  const st=ph.st;
+  // 休息 / 全天假：压成一条水平线
+  if(st===0||st===2){
+    return [[X(ws),88],[X(ws+span*.5),88],[X(we),88]];
+  }
+  // 半天假：只保留上班的那半段，另一半保持休息高线
+  if(st===3){
+    const ov=(CFG.override||{})[ph.day];
+    if(ov==='lv2'){
+      // 下午半天假：上午照常上班，下午起平线
+      const a=ws, b=ls;
+      return [
+        [X(a),-92],[X(a+(b-a)*.3),-65],[X(a+(b-a)*.62),-52],[X(b),22],
+        [X((ls+le)/2),70],[X(le),88],[X(we),88]
+      ];
+    }
+    // 上午半天假：上午平线，下午回来上班
+    const a=le, b=we;
+    return [
+      [X(ws),88],[X(a),88],[X(a+(b-a)*.12),55],
+      [X(a+(b-a)*.34),-100],[X(a+(b-a)*.58),-72],[X(a+(b-a)*.82),40],[X(b),100]
+    ];
+  }
+  // 正常工作日：套当天性格
+  const vals=moodPersonaFor(ph.day).v;
+  if(!vals||vals.length!==g.pts.length) return g.pts.map(p=>[p[0],p[1]]);
+  return g.pts.map((p,i)=>[p[0],vals[i]]);
 }
 
 /* —— 主渲染：挂在 render() 内，sty 量化到 ~30fps —— */
@@ -9145,7 +9612,10 @@ function renderMood(now,today,sty,ts){
   const g=ph.g, Y=g.Y;
   /* ★ v46 开机即摸：无需任何操作，打开就累计；回血 18 起步、随时间爬到 85 封顶 */
   const fishSec=fishSeconds();
-  const boost=Math.min(FISH_BOOST_MAX,18+fishSec/4.5);
+  _moodToday=today;
+  if(typeof bossTick==='function') bossTick(ph,ts);   // ★ v57 老板巡逻
+  let boost=Math.min(FISH_BOOST_MAX,18+fishSec/4.5);
+  if(bossOn && bossMode==='alert') boost=0;          // ★ v57 老板靠近：摸鱼回血暂停
   const paint=moodPaintOk(ts);     // ★ v47：SVG/样式写入降到 1Hz，杜绝屏闪
   const cfgSig=CFG.start+'|'+CFG.end+'|'+CFG.lunch1+'|'+CFG.lunch2;
   if(_moodCfgSig!==cfgSig){
@@ -9154,8 +9624,14 @@ function renderMood(now,today,sty,ts){
     setAttr($('moodLunch'),'width',Math.max(0,g.X(g.le)-g.X(g.ls)).toFixed(1));
   }
   const xNow=8+Math.max(0,Math.min(1,ph.progress))*544;
-  /* 回血作用于整条曲线：形状守恒（七段叙事不破），幅度随摸鱼时长持续爬升 */
-  const pts=g.pts.map(p=>[p[0],Math.max(-100,Math.min(100,p[1]+boost))]);
+  /* ★ v55 行为驱动形状（休息平线 / 半天假只画上班半段 / 加班真实分钟） */
+  const shape=(typeof moodShapePoints==='function')?moodShapePoints(ph):g.pts;
+  /* ★ v55 局部回血：只抬当前位置附近（高斯鼓起），不再整条线上移 */
+  const pts=shape.map(p=>{
+    const dx=(p[0]-xNow)/90;
+    const b=boost*Math.exp(-dx*dx);
+    return [p[0],Math.max(-100,Math.min(100,p[1]+b))];
+  });
   const seg=splitMoodPath(pts,xNow);
   const last=seg.past.length?seg.past[seg.past.length-1]:[xNow,ph.mood];
   const dotY=Y(Math.min(100,last[1]+14));
@@ -9163,6 +9639,7 @@ function renderMood(now,today,sty,ts){
   if(paint){
     setAttr($('moodPast'),'d',moodPathD(seg.past,Y));
     setAttr($('moodFuture'),'d',moodPathD(seg.future,Y));
+    setAttr($('moodArea'),'d',moodAreaD(seg.past,Y));
     setAttr($('moodNow'),'x1',xNow.toFixed(1));
     setAttr($('moodNow'),'x2',xNow.toFixed(1));
     setAttr($('moodDot'),'cx',xNow.toFixed(1));
@@ -9170,12 +9647,24 @@ function renderMood(now,today,sty,ts){
     setProp(box,'--mood-color',ph.color);
     if(!box.classList.contains('fishing')) box.classList.add('fishing');
     setProp($('moodPast'),'opacity',ph.isRest||ph.isHalf?'.55':'1');
-    /* 加班延伸：从下班点向右下拖一段灰虚线，最多按 4 小时归一 */
-    if(ph.isOT){
-      const p=Math.min(1,ph.otMin/240), x2=552+40*p;
-      setAttr($('moodOT'),'d','M552 '+Y(100).toFixed(1)+' L'+x2.toFixed(1)+' '+Y(100-190*p).toFixed(1));
+    /* 加班延伸：按今日真实加班分钟线性延伸（不再固定缩放到 4 小时） */
+    const otReal=(typeof otMinutesOf==='function')?otMinutesOf(ph.day):0;
+    const otTail=Math.max(ph.otMin||0, otReal||0);
+    if(otTail>0 && !ph.isRest && !ph.isHalf){
+      const px=Math.min(48, otTail*0.12);
+      const endMood=pts.length?pts[pts.length-1][1]:100;
+      const y2=Y(Math.max(-100, endMood-otTail*0.65));
+      setAttr($('moodOT'),'d','M552 '+Y(endMood).toFixed(1)+' L'+(552+px).toFixed(1)+' '+y2.toFixed(1));
     } else setAttr($('moodOT'),'d','');
   }
+  /* ★ v55 今日曲线性格标签 */
+  const prof=(typeof moodPersonaFor==='function')?moodPersonaFor(ph.day):null;
+  setText('moodPersona', prof
+    ? (ph.st===1 ? prof.name : (ph.st===3?'半天假':(ph.st===2?'请假':'休息日')))
+    : '—');
+  if(paint && typeof renderMoodPins==='function') renderMoodPins(now);
+  { const kn=(CFG.knockLog&&CFG.knockLog[ph.day])||0;
+    setText('btnKnock', kn?('🪵 功德 '+kn):'🪵 木鱼'); }
   setText('moodPhase',ph.label);
   const mule=Math.max(0,Math.round(ph.otMin*2+fishSec/60));
   setText('moodScore','牛马值 '+mule);
@@ -9204,7 +9693,589 @@ function renderMood(now,today,sty,ts){
       tip.classList.add('on');
     });
     chart.addEventListener('pointerleave',()=>tip.classList.remove('on'));
+    // ★ v54 点曲线任意位置 → 打开该时段的班味小剧场（v57：木鱼/便签优先）
+    chart.addEventListener('click',e=>{
+      if(typeof handleMoodClick==='function' && handleMoodClick(e)) return;
+      const r=chart.getBoundingClientRect();
+      const ratio=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+      const g=moodGeometry();
+      openSkit(moodPhaseKeyAt(g.ws+ratio*g.span,g));
+    });
   }
+})();
+
+/* ============================================================
+   ★ v54 曲线互动（纯展示层，不写 CFG、不碰工资公式）
+   - whatIfOff：给定「假如几点下班」→ 算出钱差 / 情绪 / 文案
+   - MOOD_SKITS：每个时段的班味小剧场台词
+   ========================================================== */
+function whatIfOff(targetMin,ctx){
+  const we=Number(ctx.we)||0;
+  const t=Math.max(0,Math.min(1439,Math.round(Number(targetMin)||0)));
+  const d=t-we;                                   // >0 加班 · <0 早退 · =0 准点
+  const hr=Math.max(0,Number(ctx.hourRate)||0);
+  const otr=Math.max(0,Number(ctx.otHourRate)||hr*2);
+  const money=d>0 ? (d/60)*otr : (d/60)*hr;       // 加班按加班时薪，早退按普通时薪（负数）
+  const mood=d>0 ? Math.max(-100,100-d/2.4) : 100;
+  const hhmm=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+  let tag,line;
+  if(d===0){
+    tag='准点下班';
+    line='不多不少，刚好活着走出公司。';
+  }else if(d<0){
+    const m=-d;
+    tag='提前 '+m+' 分钟溜';
+    line=`少拿 ¥${Math.abs(money).toFixed(2)}，但多赚了 ${m} 分钟的人生。`;
+  }else{
+    const m=d;
+    tag='加班 '+m+' 分钟';
+    line=`多拿 ¥${money.toFixed(2)}，牛马值 +${Math.round(m/2)}，命 -${m} 分钟。`;
+  }
+  return {t,d,money,mood,tag,line,hhmm,early:d<0,late:d>0};
+}
+const MOOD_SKITS={
+  before:{role:'上班前 · 灵魂尚未到场',title:'打卡机比我先醒',lines:[
+    '闹钟响了七遍，我把它设置成了背景音乐。',
+    '地铁上我在想：今天一定要准点下班。',
+    '这个念头，我每天都会认真想一遍。']},
+  resist:{role:'刚上班 · 灵魂加载中',title:'电脑开机比我的灵魂快',lines:[
+    '座位上的椅子还留着昨天的温度，我已经不想坐了。',
+    '打开文档，光标闪了三分钟，像在等我先开口。',
+    '老板说「今天简单聊两句」，会议定了两小时。']},
+  numb:{role:'上午 · 麻木平台',title:'活可以干，班必须上，饼坚决不吃',lines:[
+    '我把「收到」打了十八遍，语气一次比一次真诚。',
+    '需求又改了。第一版叫「最终版」，现在叫「最终版最终版3」。',
+    '我不生气，我只是已经开始用公司的时间发呆了。']},
+  prelunch:{role:'午饭前 · 抬头',title:'距离午饭还有半小时，比工资清晰',lines:[
+    '距离午饭还有 30 分钟，这是我今天唯一能精确计算的东西。',
+    '同事说食堂今天有鸡腿，我瞬间原谅了这个世界。',
+    '手机闹钟设了 11:55，备注写着「逃命」。']},
+  lunch:{role:'午休 · 出狱一小时',title:'今日唯一属于你的人间',lines:[
+    '这一小时，工牌在桌上，灵魂在窗外。',
+    '饭吃到一半，群里有人 @全体成员。我选择假装没看见。',
+    '午休铁律：不谈工作，谈了就是加班的前戏。']},
+  crash:{role:'午后 · 塌方',title:'下午三点，连时间都走不动',lines:[
+    '午饭后血糖升高，灵魂重新安装系统。',
+    '我盯着屏幕，屏幕也盯着我，我们谁都没赢。',
+    '咖啡喝到第三杯，它已经不问我是谁了。']},
+  rebound:{role:'傍晚 · 回光返照',title:'距离下班越来越近，突然有了活下去的理由',lines:[
+    '最后一小时，我突然会写代码了——原来我一直在等这个点。',
+    '收拾桌子的动作很慢，慢得像在给这一天举行告别仪式。',
+    '电梯下行的时候，我今天第一次抬头看了天花板。']},
+  free:{role:'下班 · 刑满释放',title:'你！出！狱！了！',lines:[
+    '打卡机说「请刷卡」，我说「请让开」。',
+    '走出大门的那一刻，风都是自由的形状。',
+    '明天的事，留给明天的我去崩溃。']},
+  ot:{role:'加班 · 老板记不住',title:'钱没涨，人更空',lines:[
+    '老板说「就弄一点点」，这句话通常还有三点五个小时。',
+    '加班费按倍数算，但我的命没有倍率。',
+    '我看着窗外的灯一盏盏灭，感觉它们在替我下班。']},
+  rest:{role:'休息日 · 不归公司管',title:'工牌在抽屉，灵魂在外面',lines:[
+    '今天没人 @我，我差点以为自己被开除了。',
+    '睡到自然醒，这是我给自己发的最大一笔福利。',
+    '别提工作。一提，今天就白休了。']},
+  half:{role:'半天假 · 另外半天不归公司管',title:'一半是钱，一半是命',lines:[
+    '上午我在工位，下午我在人间。',
+    '半天假的正确用法：上午认真摸鱼，下午认真消失。',
+    '工资照拿一半，快乐翻倍到账。']},
+  fish:{role:'摸鱼中 · 本时段不可见',title:'班还在，人不在',lines:[
+    '我开着文档，脑子在海边。这叫远程办公。',
+    '老板看不见我，所以我现在是隐形的，也是自由的。',
+    '这一刻的工资，是公司对我「人在心不在」的补贴。']}
+};
+function openSkit(key){
+  const s=MOOD_SKITS[key]||MOOD_SKITS.numb;
+  setText('skitRole',s.role);
+  setText('skitTitle',s.title);
+  setHTML('skitLines',s.lines.map(l=>'<div class="skit-line">'+esc(l)+'</div>').join(''));
+  openSheet('skitSheet');
+}
+let _wiTouched=false;
+function renderWhatIf(){
+  const wrap=$('moodWhat'); if(!wrap || wrap.style.display==='none') return;
+  const g=moodGeometry();
+  const hr=moneyHour(), otr=hr*(CFG.otRate||2);
+  const range=$('wiRange');
+  // 配置变了就同步滑轨范围，不覆盖用户拖过的值（越界才钳回下班点）
+  const lo=String(g.ws), hi=String(Math.min(1439,g.we+240));
+  if(range.min!==lo) range.min=lo;
+  if(range.max!==hi) range.max=hi;
+  if(+range.value<+lo || +range.value>+hi) range.value=String(g.we);
+  const r=whatIfOff(range.value,{we:g.we,hourRate:hr,otHourRate:otr});
+  setText('wiTime',r.hhmm);
+  const out=r.d===0
+    ? `<b>${r.tag}</b> · ${esc(r.line)}`
+    : `<b${r.late?' class="warn"':''}>${r.tag}</b> · ${esc(r.line)}`;
+  setHTML('wiOut',out);
+  // 曲线上的幽灵投影：从下班点拉一条虚线到「假如」的位置
+  const Y=g.Y;
+  const px=r.t>g.we ? 552+40*Math.min(1,r.d/240) : g.X(r.t);
+  const py=Y(r.mood);
+  setAttr($('moodWI'),'d','M'+g.X(g.we).toFixed(1)+' '+Y(100).toFixed(1)+' L'+px.toFixed(1)+' '+py.toFixed(1));
+  setAttr($('moodWIGuide'),'x1',px.toFixed(1));
+  setAttr($('moodWIGuide'),'x2',px.toFixed(1));
+  const dot=$('moodWIDot');
+  dot.style.display=r.d===0?'none':'';
+  setAttr(dot,'cx',px.toFixed(1));
+  setAttr(dot,'cy',py.toFixed(1));
+  /* ★ v57 摸鱼模拟：再摸 X 分钟 → 白拿多少钱 + 回血涨多少 */
+  const frEl=$('wiFish'), fd=$('moodFishDot');
+  if(frEl){
+    const fr=whatIfFish(frEl.value,{hourRate:hr,boost:Math.min(FISH_BOOST_MAX,18+fishSeconds()/4.5),maxBoost:FISH_BOOST_MAX});
+    setText('wiFishVal', fr.mins?fr.mins+' 分':'0 分');
+    setHTML('wiFishOut', fr.mins===0
+      ? '拖一拖，看看再摸一会儿能白拿多少'
+      : `<b>再摸 ${fr.mins} 分钟</b> · 白拿 <b>¥${fr.money.toFixed(2)}</b> · 回血 +${fr.boostGain.toFixed(1)}${fr.capHit?'（已封顶）':''}`);
+    if(fd){
+      if(fr.mins>0 && fr.boostGain>0.2){
+        const md=$('moodDot');
+        const cx=parseFloat(md.getAttribute('cx'))||0;
+        const cy=parseFloat(md.getAttribute('cy'))||48;
+        const y2=Math.max(8, cy-fr.boostGain*0.4);
+        setAttr(fd,'cx',cx.toFixed(1));
+        setAttr(fd,'cy',y2.toFixed(1));
+        fd.style.display='';
+      }else fd.style.display='none';
+    }
+  }
+}
+function resetWhatIf(){
+  const g=moodGeometry(), range=$('wiRange');
+  range.min=String(g.ws);
+  range.max=String(Math.min(1439,g.we+240));
+  range.value=String(g.we);
+  _wiTouched=false;
+  renderWhatIf();
+}
+
+/* ============================================================
+   ★ v55 每日牛马值快照 + 近 7 日趋势（只增不迁移，不进工资计算）
+   - CFG.moodLog: {'YYYY-MM-DD': {mule, ot, fish}}，取当日峰值
+   - 最多保留 60 天；写盘节流 30s，避免每帧写 localStorage
+   ========================================================== */
+function moodLogBump(now, mule, otMin, fishMin){
+  now=now||new Date();
+  if(!CFG.moodLog || typeof CFG.moodLog!=='object') CFG.moodLog={};
+  const k=ymd(now), cur=CFG.moodLog[k]||{mule:0,ot:0,fish:0};
+  const rec={
+    mule:Math.max(cur.mule||0, Math.max(0,Math.round(Number(mule)||0))),
+    ot:Math.max(cur.ot||0, Math.max(0,Math.round(Number(otMin)||0))),
+    fish:Math.max(cur.fish||0, Math.max(0,Math.round(Number(fishMin)||0)))
+  };
+  const changed=rec.mule!==(cur.mule||0)||rec.ot!==(cur.ot||0)||rec.fish!==(cur.fish||0);
+  if(!changed) return {changed:false,rec:cur};
+  CFG.moodLog[k]=rec;
+  const keys=Object.keys(CFG.moodLog).sort();
+  if(keys.length>60){ keys.slice(0,keys.length-60).forEach(x=>{ delete CFG.moodLog[x]; }); }
+  return {changed:true,rec};
+}
+/** 近 7 日数据（含今天实时值）；纯函数便于测试 */
+function moodTrendData(now, log, liveMule){
+  const WD='日一二三四五六', out=[];
+  now=now||new Date();
+  for(let i=6;i>=0;i--){
+    const d=new Date(now.getFullYear(), now.getMonth(), now.getDate()-i);
+    const k=ymd(d);
+    const rec=(log&&log[k])||null;
+    let v=rec&&rec.mule?rec.mule:0;
+    if(i===0 && liveMule!=null) v=Math.max(v, Math.max(0,Math.round(liveMule)));
+    out.push({key:k, label:i===0?'今':WD[d.getDay()], value:v, today:i===0});
+  }
+  return out;
+}
+let _moodLogSavedAt=0, _moodTrendSig='';
+function renderMoodTrend(now, liveMule){
+  const bars=$('mtBars'); if(!bars) return;
+  now=now||new Date();
+  if(liveMule==null) liveMule=Math.max(0,Math.round(emotionPhase(now).otMin*2+fishSeconds()/60));
+  const days=moodTrendData(now, CFG.moodLog||{}, liveMule);
+  const vals=days.map(d=>d.value);
+  const max=Math.max(10, ...vals);
+  const avg=vals.some(v=>v>0) ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.filter(v=>v>0).length) : 0;
+  const y=days[5].value, t=days[6].value;
+  let note='今天开始攒，明天就有对比了';
+  if(vals.some(v=>v>0)){
+    if(y>0){ const d=t-y; note=`昨日 ${y} → 今日 ${t}`+(d>0?`（+${d}）`:(d<0?`（${d}）`:'（持平）')); }
+    else note=`今日 ${t} · 明天就有对比了`;
+  }
+  const sig=vals.join(',')+'|'+avg+'|'+note;
+  if(sig===_moodTrendSig) return;
+  _moodTrendSig=sig;
+  setHTML('mtBars', days.map((d,i)=>{
+    const h=d.value>0?Math.max(4, Math.round(d.value/max*30)):2;
+    return '<div class="mt-col'+(d.value>0?' on':'')+(d.today?' today':'')+'" title="'+esc(d.key)+' · 牛马值 '+d.value+'">'
+      +'<i class="mt-bar" style="height:'+h+'px"></i>'
+      +'<span class="mt-day">'+d.label+'</span></div>';
+  }).join(''));
+  setText('mtAvg', avg?('均值 '+avg):'—');
+  setText('mtNote', note);
+}
+/** 挂在 render() 里：每帧算很便宜，但只在数值变化时才写 DOM / 写盘 */
+function syncMoodTrend(now){
+  now=now||new Date();
+  const ph=emotionPhase(now);
+  const mule=Math.max(0,Math.round(ph.otMin*2+fishSeconds()/60));
+  const res=moodLogBump(now, mule, ph.otMin, fishSeconds()/60);
+  if(res.changed){
+    const t=Date.now();
+    if(t-_moodLogSavedAt>30000){ _moodLogSavedAt=t; save(); }
+  }
+  renderMoodTrend(now, mule);
+}
+
+/* ============================================================
+   ★ v57 曲线趣味互动（纯展示层，不改工资公式、不写账目）
+   - 牛马木鱼：点光点/按钮敲木鱼 → 涟漪 + 功德 + 连击
+   - 老板巡逻：老板沿曲线来回走，靠近时摸鱼暂停，点「装忙」躲过去
+   - 摸鱼模拟：whatIfFish 纯函数 + 滑杆预览
+   - 今日回放：按住曲线左右拖，看那一刻的时间/已赚/时段
+   - 曲线便签：钉 emoji/吐槽，按天存取 CFG.moodPins
+   ========================================================== */
+const KNOCK_WORDS=['功德 +1','摸鱼 +1','佛系 +1','躺平 +1','班味 -1','心静自然凉','工资 +0','算了 +1','一切皆空','老板看不见','再敲一下 +1','牛马 +1'];
+let _knockCombo=0,_knockComboAt=0,_knockSaveT=0;
+let _moodToday=null;
+let bossOn=false,bossPos=0.08,bossDir=1,bossMode='patrol',bossAlertAt=0,bossModeAt=0,_bossLast=0,_bossCaught=0,_bossFooled=0;
+let _bossShown=-1;
+
+/** 摸鱼模拟纯函数：再摸 mins 分钟 → 白拿多少钱 / 回血涨多少（与 18+fishSec/4.5 同斜率） */
+function whatIfFish(mins,ctx){
+  const m=Math.max(0,Math.min(120,Math.round(Number(mins)||0)));
+  const hr=Math.max(0,Number(ctx&&ctx.hourRate)||0);
+  const cur=Math.max(0,Number(ctx&&ctx.boost)||0);
+  const cap=Number(ctx&&ctx.maxBoost)||85;
+  const after=Math.min(cap, cur+m/4.5);
+  return {mins:m, money:m/60*hr, boostNow:cur, boostAfter:after, boostGain:Math.max(0,after-cur), capHit:after>=cap-0.001};
+}
+
+/** 回放纯函数：按当前口径估算「那一刻已赚」，只读不写 CFG */
+function earnedAtMinute(t,today,cfg,baseSt){
+  if(!today||today.tJobless) return 0;
+  const st=today.tStatus;
+  if(st===0||st===2) return 0;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const WS=today.WS,WE=today.WE,LS=today.LS,LE=today.LE;
+  const rate=today.rate||0, hourRate=today.hourRate||0;
+  const otHourRate=today.otHourRate||hourRate*((cfg&&cfg.otRate)||2);
+  const HRS=today.hr||0, NET=today.NET||0;
+  if(st===3){
+    const isPM=((cfg&&cfg.override&&cfg.override[today.tk])==='lv2');
+    const pwS=isPM?WS:LE, pwE=isPM?LS:WE;
+    const cap=Math.max(1,pwE-pwS);
+    const worked=clamp(t,pwS,pwE)-pwS;
+    return Math.min(rate/2, rate/2*(worked/cap));
+  }
+  const isOToday=(st===1 && typeof baseSt==='function' && baseSt(today.tk)===0);
+  let worked;
+  if(t<=WS) worked=0;
+  else if(t<LS) worked=t-WS;
+  else if(t<LE) worked=LS-WS;
+  else if(t<LE+60) worked=(LS-WS)+(t-LE);
+  else if(t<WE) worked=(LS-WS)+(t-LE);
+  else worked=NET;
+  let earned=isOToday ? worked/60*otHourRate : Math.min(rate, worked/60*hourRate);
+  const live=((cfg&&cfg.otLog)||[]).find(r=>r.date===today.tk && r.mode==='live' && r.start);
+  if(live){
+    const p=String(live.start).split(':').map(Number);
+    const s=(p[0]||0)*60+(p[1]||0);
+    const e=live.end?((()=>{ const q=String(live.end).split(':').map(Number); return (q[0]||0)*60+(q[1]||0); })()):t;
+    if(t>s) earned+=Math.max(0,Math.min(t,e)-s)/60*otHourRate;
+  }
+  return earned;
+}
+
+/** 曲线坐标比率 → 分钟（用于便签/回放定位） */
+function moodRatioMinute(ratio,g){
+  const xv=Math.max(0,Math.min(1,Number(ratio)||0))*600;
+  const p=Math.max(0,Math.min(1,(xv-8)/544));
+  return g.ws+p*g.span;
+}
+/** 老板是否靠近当前进度（纯函数） */
+function bossNear(pos,prog,rad){
+  return Math.abs(pos-prog)<= (rad===undefined?0.085:rad);
+}
+
+/* —— 牛马木鱼 —— */
+function knockToday(now){ const k=ymd(now||new Date()); return (CFG.knockLog&&CFG.knockLog[k])||0; }
+function knockRippleAt(cx,cy){
+  const r=$('moodKnockRipple'); if(!r) return;
+  setAttr(r,'cx',String(Number(cx).toFixed(1)));
+  setAttr(r,'cy',String(Number(cy).toFixed(1)));
+  r.classList.remove('go');
+  if(r.getBoundingClientRect) r.getBoundingClientRect();
+  r.classList.add('go');
+}
+function knockFloatText(txt,xPct,yPct){
+  const fl=$('moodFloat'); if(!fl) return;
+  fl.textContent=txt;
+  fl.style.left=Math.max(4,Math.min(96,xPct)).toFixed(1)+'%';
+  fl.style.top=Math.max(12,Math.min(88,yPct)).toFixed(1)+'%';
+  fl.classList.remove('go');
+  if(fl.getBoundingClientRect) fl.getBoundingClientRect();
+  fl.classList.add('go');
+}
+function doKnock(now){
+  now=now||new Date();
+  if(!CFG.knockLog||typeof CFG.knockLog!=='object') CFG.knockLog={};
+  const day=ymd(now);
+  const n=(CFG.knockLog[day]||0)+1;
+  CFG.knockLog[day]=n;
+  const ks=Object.keys(CFG.knockLog).sort();
+  if(ks.length>60) ks.slice(0,ks.length-60).forEach(k=>{ delete CFG.knockLog[k]; });
+  const t=Date.now();
+  _knockCombo=(t-_knockComboAt<900)?_knockCombo+1:1;
+  _knockComboAt=t;
+  const dot=$('moodDot');
+  let cx=300,cy=48;
+  if(dot){ cx=parseFloat(dot.getAttribute('cx'))||300; cy=parseFloat(dot.getAttribute('cy'))||48; }
+  knockRippleAt(cx,cy);
+  const w=KNOCK_WORDS[Math.floor(Math.random()*KNOCK_WORDS.length)];
+  knockFloatText(w+(_knockCombo>=2?' · 连击 x'+_knockCombo:''), cx/600*100, cy/96*100);
+  setText('btnKnock','🪵 功德 '+n);
+  if(!_knockSaveT) _knockSaveT=setTimeout(()=>{ _knockSaveT=0; save(); },400);
+}
+
+/* —— 老板巡逻 —— */
+function bossSetUi(){
+  const emo=$('bossEmoji'), bar=$('bossBar'), tip=$('bossTip');
+  if(!emo||!bar||!tip) return;
+  const showEmo=bossOn?'':'none';
+  if(emo.style.display!==showEmo) emo.style.display=showEmo;
+  if(!bossOn){ if(bar.style.display!=='none') bar.style.display='none'; _bossShown=-1; return; }
+  const lp=Math.round(Math.max(0,Math.min(1,bossPos))*100);
+  if(emo._lp!==lp){ emo._lp=lp; emo.style.left=lp+'%'; }
+  const show=(bossMode==='alert'||bossMode==='fooled');
+  const disp=show?'flex':'none';
+  if(bar.style.display!==disp) bar.style.display=disp;
+  if(show){
+    const txt=bossMode==='alert'?'👀 老板在附近！摸鱼暂停，快装忙！':'😅 装忙成功，老板满意地走了';
+    if(tip.textContent!==txt) tip.textContent=txt;
+  }
+  _bossShown=bossOn?1:0;
+}
+function bossTick(ph,ts){
+  if(!bossOn){ if(_bossShown!==0) bossSetUi(); return; }
+  const nowMs=(typeof performance!=='undefined'?performance.now():Date.now());
+  const dt=Math.min(0.12, Math.max(0, (nowMs-(_bossLast||nowMs))/1000));
+  _bossLast=nowMs;
+  if((bossMode==='fooled'||bossMode==='caught') && nowMs-bossModeAt>1200){ bossMode='patrol'; }
+  if(bossMode!=='alert'){
+    bossPos+=bossDir*0.08*dt*(bossMode==='patrol'?1:1.7);
+    if(bossPos>=0.97){ bossPos=0.97; bossDir=-1; }
+    if(bossPos<=0.03){ bossPos=0.03; bossDir=1; }
+  }
+  if(bossMode==='patrol' && bossNear(bossPos, ph.progress)){
+    bossMode='alert'; bossAlertAt=nowMs; bossModeAt=nowMs;
+  }
+  if(bossMode==='alert' && nowMs-bossAlertAt>2800){
+    _bossCaught++;
+    bossMode='caught'; bossModeAt=nowMs; bossDir= bossPos>ph.progress?1:-1;
+    toast('👀 被老板逮到摸鱼！口头警告 +1（不扣钱，放心）');
+    knockFloatText('被逮 +1', bossPos*100, 20);
+  }
+  bossSetUi();
+}
+
+/* —— 今日回放 —— */
+function moodYAtX(pts,x,Y){
+  if(!pts||!pts.length) return 48;
+  if(x<=pts[0][0]) return Y(pts[0][1]);
+  for(let i=1;i<pts.length;i++){
+    if(x<=pts[i][0]){
+      const a=pts[i-1], b=pts[i], r=(x-a[0])/((b[0]-a[0])||1);
+      return Y(a[1]+(b[1]-a[1])*r);
+    }
+  }
+  return Y(pts[pts.length-1][1]);
+}
+let _scrubDown=null,_scrubActive=false,_scrubEndAt=0;
+function scrubMove(clientX){
+  const chart=$('moodChart'); if(!chart) return;
+  const r=chart.getBoundingClientRect();
+  const ratio=Math.max(0,Math.min(1,(clientX-r.left)/r.width));
+  const now=new Date();
+  const ph=emotionPhase(now), g=ph.g;
+  const xNow=8+Math.max(0,Math.min(1,ph.progress))*544;
+  const boost=Math.min(FISH_BOOST_MAX,18+fishSeconds()/4.5);
+  const shape=moodShapePoints(ph);
+  const pts=shape.map(p=>{ const dx=(p[0]-xNow)/90; return [p[0],Math.max(-100,Math.min(100,p[1]+boost*Math.exp(-dx*dx)))]; });
+  const xv=ratio*600;
+  const x=8+Math.max(0,Math.min(1,(xv-8)/544))*544;
+  const t=moodRatioMinute(ratio,g);
+  const y=moodYAtX(pts,x,g.Y);
+  const line=$('moodScrubLine'), dot=$('moodScrubDot');
+  if(line){ line.style.display=''; setAttr(line,'x1',x.toFixed(1)); setAttr(line,'x2',x.toFixed(1)); }
+  if(dot){ dot.style.display=''; setAttr(dot,'cx',x.toFixed(1)); setAttr(dot,'cy',y.toFixed(1)); }
+  const st=ph.st;
+  const key=(st===0||st===2)?'rest':(st===3?'half':moodPhaseKeyAt(t,g));
+  const m=MOOD_PHASES[key]||MOOD_PHASES.numb;
+  const hoverEl=$('moodTip'); if(hoverEl) hoverEl.classList.remove('on');
+  const hh=String(Math.floor(t/60)).padStart(2,'0'), mm=String(Math.floor(t%60)).padStart(2,'0');
+  const earned=earnedAtMinute(t,_moodToday,CFG,baseStatus);
+  const tip=$('moodScrubTip');
+  if(tip){
+    setHTML(tip,`<b>${hh}:${mm} · 已赚 ¥${money(earned,2)}</b><br>${esc(m.label)}`);
+    tip.style.left=(ratio*100).toFixed(1)+'%';
+    tip.style.top='2px';
+    tip.style.display='block';
+  }
+}
+function scrubEnd(){
+  _scrubActive=false; _scrubEndAt=Date.now();
+  const line=$('moodScrubLine'), dot=$('moodScrubDot'), tip=$('moodScrubTip');
+  if(line) line.style.display='none';
+  if(dot) dot.style.display='none';
+  if(tip) tip.style.display='none';
+}
+
+/* —— 曲线便签 —— */
+const PIN_EMOJIS=['💀','🍗','😭','😴','🎉','🔥','🧋','🙃','💤','📉','🎯','🫠'];
+let _pinArmed=false,_pinId=null,_pinRatio=0.5;
+function pinsToday(now){ const k=ymd(now||new Date()); return (CFG.moodPins&&CFG.moodPins[k])||[]; }
+function renderPinEmojis(sel){
+  const box=$('pinEmojis'); if(!box) return;
+  setHTML(box, PIN_EMOJIS.map(e=>`<button class="pin-emoji${e===sel?' on':''}" data-emoji="${e}">${e}</button>`).join(''));
+}
+function renderMoodPins(now){
+  const box=$('moodPins'); if(!box) return;
+  const list=pinsToday(now);
+  const sig=list.map(p=>p.id+':'+p.ratio+':'+p.emoji+':'+(p.text||'')).join('|');
+  if(box._sig===sig) return;
+  box._sig=sig;
+  setHTML(box, list.map(p=>{
+    const t=p.text?`<span>${esc(p.text)}</span>`:'';
+    return `<button class="mood-pin" data-pin="${esc(p.id)}" style="left:${(Number(p.ratio)*100).toFixed(1)}%" title="${esc(p.text||p.emoji)}">${p.emoji}${t}</button>`;
+  }).join(''));
+}
+function openPinAtRatio(ratio,editId){
+  const g=moodGeometry();
+  _pinRatio=ratio; _pinId=editId||null;
+  const t=moodRatioMinute(ratio,g);
+  const hh=String(Math.floor(t/60)).padStart(2,'0'), mm=String(Math.floor(t%60)).padStart(2,'0');
+  const rec=editId?pinsToday().find(p=>p.id===editId):null;
+  setText('pinTime',`${hh}:${mm} · ${editId?'编辑这张便签':'钉在曲线上'}`);
+  renderPinEmojis(rec?rec.emoji:PIN_EMOJIS[0]);
+  const inp=$('pinText'); if(inp) inp.value=rec?(rec.text||''):'';
+  $('btnPinDel').style.display=editId?'':'none';
+  openSheet('pinSheet');
+}
+function openPinAtClientX(clientX){
+  const chart=$('moodChart'); if(!chart) return;
+  const r=chart.getBoundingClientRect();
+  const ratio=Math.max(0,Math.min(1,(clientX-r.left)/r.width));
+  openPinAtRatio(ratio,null);
+}
+function disarmPin(){
+  _pinArmed=false;
+  $('btnPin').classList.toggle('on',false);
+  $('btnPin').setAttribute('aria-pressed','false');
+}
+/** 曲线点击总入口：返回 true 表示已被趣味交互消费，不再开小剧场 */
+function handleMoodClick(e){
+  if(Date.now()-_scrubEndAt<350) return true;
+  const tgt=e&&e.target;
+  if(tgt && (tgt.id==='moodDot'||tgt.id==='moodDotHit')){ doKnock(new Date()); return true; }
+  if(_pinArmed){ disarmPin(); openPinAtClientX(e.clientX); return true; }
+  return false;
+}
+
+/* —— v57 事件绑定 —— */
+$('btnKnock').addEventListener('click',()=>doKnock(new Date()));
+$('btnBoss').addEventListener('click',()=>{
+  bossOn=!bossOn;
+  $('btnBoss').classList.toggle('on',bossOn);
+  $('btnBoss').setAttribute('aria-pressed',String(bossOn));
+  if(bossOn){
+    bossPos=0.08; bossDir=1; bossMode='patrol'; bossAlertAt=bossModeAt=0; _bossLast=performance.now();
+    toast('👀 老板开始巡逻 · 靠近时点「装忙」');
+  } else {
+    bossMode='patrol'; bossSetUi(); toast('老板已下班');
+  }
+});
+$('btnBusy').addEventListener('click',()=>{
+  if(!bossOn) return;
+  if(bossMode!=='alert'){ toast('老板还没过来，先正常摸鱼'); return; }
+  bossMode='fooled'; bossModeAt=performance.now(); _bossFooled++;
+  bossDir=-bossDir;
+  toast('😅 装忙成功 · 已糊弄老板 '+_bossFooled+' 次');
+});
+$('btnPin').addEventListener('click',()=>{
+  _pinArmed=!_pinArmed;
+  $('btnPin').classList.toggle('on',_pinArmed);
+  $('btnPin').setAttribute('aria-pressed',String(_pinArmed));
+  toast(_pinArmed?'📌 便签模式：点曲线上任意位置钉一张':'已退出便签模式');
+});
+$('pinEmojis').addEventListener('click',e=>{
+  const b=e.target.closest?e.target.closest('.pin-emoji'):null; if(!b) return;
+  $('pinEmojis').querySelectorAll('.pin-emoji').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+});
+$('btnPinSave').addEventListener('click',()=>{
+  const now=new Date(), day=ymd(now);
+  if(!CFG.moodPins||typeof CFG.moodPins!=='object') CFG.moodPins={};
+  const list=CFG.moodPins[day]||[];
+  const on=$('pinEmojis').querySelector('.pin-emoji.on');
+  const emoji=on?on.dataset.emoji:PIN_EMOJIS[0];
+  const text=(($('pinText')&&$('pinText').value)||'').trim().slice(0,30);
+  if(_pinId){
+    const rec=list.find(p=>p.id===_pinId);
+    if(rec){ rec.emoji=emoji; rec.text=text; }
+  }else{
+    if(list.length>=12){ toast('今天便签太多啦（最多 12 张）'); return; }
+    list.push({id:'pin'+Date.now().toString(36)+Math.floor(Math.random()*90+10),ratio:+_pinRatio,emoji,text});
+  }
+  CFG.moodPins[day]=list;
+  const ks=Object.keys(CFG.moodPins).sort();
+  if(ks.length>60) ks.slice(0,ks.length-60).forEach(k=>{ delete CFG.moodPins[k]; });
+  save(); closeSheet();
+  const box=$('moodPins'); if(box) box._sig='';
+  renderMoodPins(now);
+  toast(_pinId?'便签已更新':'已钉上便签 '+emoji);
+  _pinId=null;
+});
+$('btnPinDel').addEventListener('click',()=>{
+  if(!_pinId) return;
+  const day=ymd(new Date());
+  const list=pinsToday();
+  const i=list.findIndex(p=>p.id===_pinId);
+  if(i>=0){ list.splice(i,1); CFG.moodPins[day]=list; save(); }
+  closeSheet();
+  const box=$('moodPins'); if(box) box._sig='';
+  renderMoodPins(new Date());
+  toast('便签已撕掉'); _pinId=null;
+});
+$('moodPins').addEventListener('click',e=>{
+  const b=e.target.closest?e.target.closest('.mood-pin'):null; if(!b) return;
+  if(e.stopPropagation) e.stopPropagation();
+  const rec=pinsToday().find(p=>p.id===b.dataset.pin);
+  if(rec) openPinAtRatio(rec.ratio,rec.id);
+});
+$('wiFish').addEventListener('input',()=>{ if(typeof renderWhatIf==='function') renderWhatIf(); });
+$('wiFishReset').addEventListener('click',()=>{ $('wiFish').value='0'; if(typeof renderWhatIf==='function') renderWhatIf(); });
+
+(function initCurveGestures(){
+  const chart=$('moodChart'); if(!chart) return;
+  chart.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    if(e.target&&e.target.closest&&e.target.closest('.mood-pin')) return;
+    _scrubDown={id:e.pointerId,x:e.clientX};
+    _scrubActive=false;
+  });
+  chart.addEventListener('pointermove',e=>{
+    if(!_scrubDown||e.pointerId!==_scrubDown.id) return;
+    if(!_scrubActive && Math.abs(e.clientX-_scrubDown.x)>=6){
+      _scrubActive=true;
+      try{ chart.setPointerCapture(e.pointerId); }catch(err){}
+    }
+    if(_scrubActive) scrubMove(e.clientX);
+  });
+  const endScrub=e=>{
+    if(!_scrubDown) return;
+    const was=_scrubActive;
+    _scrubDown=null;
+    if(was){ _scrubActive=false; scrubEnd(); }
+  };
+  chart.addEventListener('pointerup',endScrub);
+  chart.addEventListener('pointercancel',endScrub);
 })();
 
 /* ============================================================
@@ -9230,9 +10301,10 @@ function renderReport(now,today){
   setText('rpMule',String(Math.max(0,Math.round(ph.otMin*2+fishSeconds()/60))));
   setText('rpFish',Math.floor(fishSeconds()/60)+' 分');
   setText('rpFree',whiteFlavorLabel(fishSeconds(),today&&today.hourRate?today.hourRate:0));
-  /* 曲线缩略：直接复用当天几何，去掉光点与加班延伸，整体缩小到 300x60 */
+  /* 曲线缩略：直接复用当天真实形变，去掉光点与加班延伸，整体缩小到 300x60 */
   const g=ph.g;
-  const pts=g.pts.map(p=>[(p[0]/552)*300,60-(p[1]+100)/200*54-3]);
+  const shape=(typeof moodShapePoints==='function')?moodShapePoints(ph):g.pts;
+  const pts=shape.map(p=>[(p[0]/552)*300,60-(p[1]+100)/200*54-3]);
   setAttr($('rpPath'),'d',moodPathD(pts,(y)=>y));
   const xr=Math.max(0,Math.min(1,ph.progress))*300;
   const dotY=60-(ph.mood+100)/200*54-3;
